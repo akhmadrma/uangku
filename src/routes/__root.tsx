@@ -1,22 +1,27 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute, redirect, useRouterState } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import appCss from '../styles.css?url'
+import { getSession } from '#/lib/session'
+import { AppLayout } from '#/components/app-layout'
 
 export const Route = createRootRoute({
+  beforeLoad: async ({ location }) => {
+    const session = await getSession()
+    if (!session && location.pathname !== '/login') {
+      throw redirect({ to: '/login' })
+    }
+    if (session && location.pathname === '/login') {
+      throw redirect({ to: '/wallets' })
+    }
+    return { session }
+  },
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: 'Uangku',
-      },
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+      { title: 'Uangku' },
     ],
     links: [
       {
@@ -33,13 +38,16 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const isAuthPage = pathname === '/login'
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        {isAuthPage ? children : <AppLayout>{children}</AppLayout>}
         <TanStackDevtools
           config={{
             position: 'bottom-right',

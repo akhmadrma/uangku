@@ -143,6 +143,8 @@ export const categories = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
+    /** income | expense | transfer — determines which transaction types can use this category. */
+    type: text("type").notNull(),
     /** Null = top-level. Max two levels enforced by the service. */
     parentId: text("parent_id").references((): AnyPgColumn => categories.id, {
       onDelete: "restrict",
@@ -158,6 +160,10 @@ export const categories = pgTable(
       .notNull(),
   },
   (t) => [
+    check(
+      "categories_type_allowed",
+      sql`${t.type} in ('income', 'expense', 'transfer')`,
+    ),
     uniqueIndex("categories_user_id_name_key").on(t.userId, t.name),
     unique("categories_id_user_id_key").on(t.id, t.userId),
     uniqueIndex("categories_user_id_code_key").on(t.userId, t.code),
@@ -179,8 +185,8 @@ export const transactions = pgTable(
     walletId: text("wallet_id").notNull(),
     /** Transfer destination only; null otherwise. */
     destinationWalletId: text("destination_wallet_id"),
-    /** Null for transfers. Fee rows: the 'admin_fee' category. */
-    categoryId: text("category_id"),
+    /** Required for all types. Fee rows: the 'admin_fee' category. */
+    categoryId: text("category_id").notNull(),
     /** Transfer amount = what lands in the destination wallet, whole IDR. */
     amount: bigint("amount", { mode: "number" }).notNull(),
     /** Fee rows only: the transfer this fee belongs to. */
@@ -201,17 +207,16 @@ export const transactions = pgTable(
       sql`${t.type} in ('income', 'expense', 'transfer')`,
     ),
     check("transactions_amount_positive", sql`${t.amount} > 0`),
-    // transfer: destination set and different from source, no category
+    // transfer: destination set, different from source, category required
     check(
       "transactions_transfer_shape",
-      sql`(${t.type} <> 'transfer' or (${t.destinationWalletId} is not null and ${t.destinationWalletId} <> ${t.walletId} and ${t.categoryId} is null))`,
+      sql`(${t.type} <> 'transfer' or (${t.destinationWalletId} is not null and ${t.destinationWalletId} <> ${t.walletId} and ${t.categoryId} is not null))`,
     ),
     // income/expense standalone rows: category set, no destination; fee rows
-    // (expense with transfer_id) are excluded — they carry no category rules
+    // (expense with transfer_id) are excluded — they carry no destination rules
     check(
       "transactions_entry_shape",
       sql`(case when ${t.transferId} is not null then true
-            when ${t.type} = 'transfer' then true
             else (${t.categoryId} is not null and ${t.destinationWalletId} is null)
             end)`,
     ),

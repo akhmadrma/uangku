@@ -11,7 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AnalyticsIndexRouteImport } from './routes/analytics/index'
+import { Route as BudgetsIndexRouteImport } from './routes/budgets/index'
+import { Route as CategoriesIndexRouteImport } from './routes/categories/index'
+import { Route as CategoriesNewRouteImport } from './routes/categories/new'
+import { Route as TransactionsIndexRouteImport } from './routes/transactions/index'
+import { Route as TransactionsNewRouteImport } from './routes/transactions/new'
+import { Route as WalletsIndexRouteImport } from './routes/wallets/index'
+import { Route as WalletsNewRouteImport } from './routes/wallets/new'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as CategoriesCategoryIdEditRouteImport } from './routes/categories/$categoryId/edit'
+import { Route as TransactionsTransactionIdEditRouteImport } from './routes/transactions/$transactionId/edit'
+import { Route as WalletsWalletIdEditRouteImport } from './routes/wallets/$walletId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +34,184 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalyticsIndexRoute = AnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetsIndexRoute = BudgetsIndexRouteImport.update({
+  id: '/budgets/',
+  path: '/budgets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesIndexRoute = CategoriesIndexRouteImport.update({
+  id: '/categories/',
+  path: '/categories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesNewRoute = CategoriesNewRouteImport.update({
+  id: '/categories/new',
+  path: '/categories/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsIndexRoute = TransactionsIndexRouteImport.update({
+  id: '/transactions/',
+  path: '/transactions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsNewRoute = TransactionsNewRouteImport.update({
+  id: '/transactions/new',
+  path: '/transactions/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalletsIndexRoute = WalletsIndexRouteImport.update({
+  id: '/wallets/',
+  path: '/wallets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WalletsNewRoute = WalletsNewRouteImport.update({
+  id: '/wallets/new',
+  path: '/wallets/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesCategoryIdEditRoute =
+  CategoriesCategoryIdEditRouteImport.update({
+    id: '/categories/$categoryId/edit',
+    path: '/categories/$categoryId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TransactionsTransactionIdEditRoute =
+  TransactionsTransactionIdEditRouteImport.update({
+    id: '/transactions/$transactionId/edit',
+    path: '/transactions/$transactionId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WalletsWalletIdEditRoute = WalletsWalletIdEditRouteImport.update({
+  id: '/wallets/$walletId/edit',
+  path: '/wallets/$walletId/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/categories/new': typeof CategoriesNewRoute
+  '/transactions/new': typeof TransactionsNewRoute
+  '/wallets/new': typeof WalletsNewRoute
+  '/analytics/': typeof AnalyticsIndexRoute
+  '/budgets/': typeof BudgetsIndexRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/transactions/': typeof TransactionsIndexRoute
+  '/wallets/': typeof WalletsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/categories/$categoryId/edit': typeof CategoriesCategoryIdEditRoute
+  '/transactions/$transactionId/edit': typeof TransactionsTransactionIdEditRoute
+  '/wallets/$walletId/edit': typeof WalletsWalletIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/categories/new': typeof CategoriesNewRoute
+  '/transactions/new': typeof TransactionsNewRoute
+  '/wallets/new': typeof WalletsNewRoute
+  '/analytics': typeof AnalyticsIndexRoute
+  '/budgets': typeof BudgetsIndexRoute
+  '/categories': typeof CategoriesIndexRoute
+  '/transactions': typeof TransactionsIndexRoute
+  '/wallets': typeof WalletsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/categories/$categoryId/edit': typeof CategoriesCategoryIdEditRoute
+  '/transactions/$transactionId/edit': typeof TransactionsTransactionIdEditRoute
+  '/wallets/$walletId/edit': typeof WalletsWalletIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/categories/new': typeof CategoriesNewRoute
+  '/transactions/new': typeof TransactionsNewRoute
+  '/wallets/new': typeof WalletsNewRoute
+  '/analytics/': typeof AnalyticsIndexRoute
+  '/budgets/': typeof BudgetsIndexRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/transactions/': typeof TransactionsIndexRoute
+  '/wallets/': typeof WalletsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/categories/$categoryId/edit': typeof CategoriesCategoryIdEditRoute
+  '/transactions/$transactionId/edit': typeof TransactionsTransactionIdEditRoute
+  '/wallets/$walletId/edit': typeof WalletsWalletIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/categories/new'
+    | '/transactions/new'
+    | '/wallets/new'
+    | '/analytics/'
+    | '/budgets/'
+    | '/categories/'
+    | '/transactions/'
+    | '/wallets/'
+    | '/api/auth/$'
+    | '/categories/$categoryId/edit'
+    | '/transactions/$transactionId/edit'
+    | '/wallets/$walletId/edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/api/auth/$'
-  id: '__root__' | '/' | '/login' | '/api/auth/$'
+  to:
+    | '/'
+    | '/login'
+    | '/categories/new'
+    | '/transactions/new'
+    | '/wallets/new'
+    | '/analytics'
+    | '/budgets'
+    | '/categories'
+    | '/transactions'
+    | '/wallets'
+    | '/api/auth/$'
+    | '/categories/$categoryId/edit'
+    | '/transactions/$transactionId/edit'
+    | '/wallets/$walletId/edit'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/categories/new'
+    | '/transactions/new'
+    | '/wallets/new'
+    | '/analytics/'
+    | '/budgets/'
+    | '/categories/'
+    | '/transactions/'
+    | '/wallets/'
+    | '/api/auth/$'
+    | '/categories/$categoryId/edit'
+    | '/transactions/$transactionId/edit'
+    | '/wallets/$walletId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
+  CategoriesNewRoute: typeof CategoriesNewRoute
+  TransactionsNewRoute: typeof TransactionsNewRoute
+  WalletsNewRoute: typeof WalletsNewRoute
+  AnalyticsIndexRoute: typeof AnalyticsIndexRoute
+  BudgetsIndexRoute: typeof BudgetsIndexRoute
+  CategoriesIndexRoute: typeof CategoriesIndexRoute
+  TransactionsIndexRoute: typeof TransactionsIndexRoute
+  WalletsIndexRoute: typeof WalletsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  CategoriesCategoryIdEditRoute: typeof CategoriesCategoryIdEditRoute
+  TransactionsTransactionIdEditRoute: typeof TransactionsTransactionIdEditRoute
+  WalletsWalletIdEditRoute: typeof WalletsWalletIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +230,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analytics/': {
+      id: '/analytics/'
+      path: '/analytics'
+      fullPath: '/analytics/'
+      preLoaderRoute: typeof AnalyticsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budgets/': {
+      id: '/budgets/'
+      path: '/budgets'
+      fullPath: '/budgets/'
+      preLoaderRoute: typeof BudgetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/': {
+      id: '/categories/'
+      path: '/categories'
+      fullPath: '/categories/'
+      preLoaderRoute: typeof CategoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/new': {
+      id: '/categories/new'
+      path: '/categories/new'
+      fullPath: '/categories/new'
+      preLoaderRoute: typeof CategoriesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions/': {
+      id: '/transactions/'
+      path: '/transactions'
+      fullPath: '/transactions/'
+      preLoaderRoute: typeof TransactionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions/new': {
+      id: '/transactions/new'
+      path: '/transactions/new'
+      fullPath: '/transactions/new'
+      preLoaderRoute: typeof TransactionsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallets/': {
+      id: '/wallets/'
+      path: '/wallets'
+      fullPath: '/wallets/'
+      preLoaderRoute: typeof WalletsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallets/new': {
+      id: '/wallets/new'
+      path: '/wallets/new'
+      fullPath: '/wallets/new'
+      preLoaderRoute: typeof WalletsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/$categoryId/edit': {
+      id: '/categories/$categoryId/edit'
+      path: '/categories/$categoryId/edit'
+      fullPath: '/categories/$categoryId/edit'
+      preLoaderRoute: typeof CategoriesCategoryIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions/$transactionId/edit': {
+      id: '/transactions/$transactionId/edit'
+      path: '/transactions/$transactionId/edit'
+      fullPath: '/transactions/$transactionId/edit'
+      preLoaderRoute: typeof TransactionsTransactionIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallets/$walletId/edit': {
+      id: '/wallets/$walletId/edit'
+      path: '/wallets/$walletId/edit'
+      fullPath: '/wallets/$walletId/edit'
+      preLoaderRoute: typeof WalletsWalletIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +320,18 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
+  CategoriesNewRoute: CategoriesNewRoute,
+  TransactionsNewRoute: TransactionsNewRoute,
+  WalletsNewRoute: WalletsNewRoute,
+  AnalyticsIndexRoute: AnalyticsIndexRoute,
+  BudgetsIndexRoute: BudgetsIndexRoute,
+  CategoriesIndexRoute: CategoriesIndexRoute,
+  TransactionsIndexRoute: TransactionsIndexRoute,
+  WalletsIndexRoute: WalletsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  CategoriesCategoryIdEditRoute: CategoriesCategoryIdEditRoute,
+  TransactionsTransactionIdEditRoute: TransactionsTransactionIdEditRoute,
+  WalletsWalletIdEditRoute: WalletsWalletIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

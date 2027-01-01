@@ -8,6 +8,20 @@
       "when": 1798800181032,
       "tag": "0000_wild_skullbuster",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798804953991,
+      "tag": "0001_purple_thunderbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798805285871,
+      "tag": "0002_secret_silver_samurai",
+      "breakpoints": true
     }
   ]
 }
